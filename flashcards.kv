@@ -1,0 +1,134 @@
+#:kivy 2.0
+
+<TelaEscolherPasta>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 16
+        spacing: 12
+
+        Label:
+            text: "Selecione a pasta 'Flashcards' (do Drive/armazenamento)"
+            size_hint_y: None
+            height: 48
+            font_size: 18
+
+        FileChooserListView:
+            id: file_chooser
+            dirselect: True
+
+        Button:
+            text: "Confirmar pasta"
+            size_hint_y: None
+            height: 56
+            on_release: root.escolher()
+
+
+<TelaMaterias>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 16
+        spacing: 12
+
+        BoxLayout:
+            size_hint_y: None
+            height: 48
+            Label:
+                text: "Matérias"
+                font_size: 22
+                bold: True
+            Button:
+                text: "Trocar pasta"
+                size_hint_x: None
+                width: 140
+                on_release: root.trocar_pasta_raiz()
+
+        ScrollView:
+            GridLayout:
+                id: grid_materias
+                cols: 1
+                spacing: 8
+                size_hint_y: None
+                height: self.minimum_height
+
+
+<TelaEstudo>:
+    BoxLayout:
+        orientation: "vertical"
+        padding: 20
+        spacing: 16
+
+        BoxLayout:
+            size_hint_y: None
+            height: 40
+            Label:
+                text: root.nome_materia
+                font_size: 18
+                bold: True
+            Button:
+                text: "< Voltar"
+                size_hint_x: None
+                width: 110
+                on_release: root.voltar()
+
+        Label:
+            text: root.progresso_texto
+            size_hint_y: None
+            height: 30
+            font_size: 14
+            color: 0.5, 0.5, 0.5, 1
+
+        ScrollView:
+            BoxLayout:
+                orientation: "vertical"
+                size_hint_y: None
+                height: self.minimum_height
+                padding: 10
+                spacing: 20
+
+                Label:
+                    text: root.pergunta_atual
+                    font_size: 22
+                    size_hint_y: None
+                    height: self.texture_size[1] + 40
+                    text_size: self.width, None
+                    halign: "center"
+
+                Label:
+                    text: root.resposta_atual if root.mostrando_resposta else ""
+                    font_size: 20
+                    color: 0.2, 0.6, 0.9, 1
+                    size_hint_y: None
+                    height: self.texture_size[1] + 40
+                    text_size: self.width, None
+                    halign: "center"
+
+        Button:
+            id: btn_revelar
+            text: "Mostrar resposta"
+            size_hint_y: None
+            height: 60
+            font_size: 18
+            on_release: root.revelar_resposta()
+
+        BoxLayout:
+            id: botoes_avaliacao
+            size_hint_y: None
+            height: 70
+            spacing: 10
+            opacity: 0
+            disabled: True
+
+            Button:
+                text: "Difícil"
+                background_color: 0.9, 0.3, 0.3, 1
+                on_release: root.avaliar("dificil")
+
+            Button:
+                text: "Médio"
+                background_color: 0.9, 0.7, 0.2, 1
+                on_release: root.avaliar("medio")
+
+            Button:
+                text: "Fácil"
+                background_color: 0.3, 0.8, 0.4, 1
+                on_release: root.avaliar("facil")
